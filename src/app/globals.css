@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body {
+  font-family: "Literata", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 53 30% 97%;
+    --foreground: 25 34% 18%;
+    --card: 53 78% 87%;
+    --card-foreground: 25 34% 18%;
+    --popover: 53 78% 87%;
+    --popover-foreground: 25 34% 18%;
+    --primary: 28 29% 56%;
+    --primary-foreground: 53 33% 92%;
+    --secondary: 28 29% 70%;
+    --secondary-foreground: 25 34% 18%;
+    --muted: 28 29% 80%;
+    --muted-foreground: 25 34% 30%;
+    --accent: 28 29% 70%;
+    --accent-foreground: 25 34% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 28 29% 80%;
+    --input: 53 78% 87%;
+    --ring: 28 29% 56%;
+    --radius: 0.5rem;
+
+    /* Editor theme tokens (defaults) */
+    --editor-bg: transparent;
+    --editor-fg: inherit;
+    --editor-accent: hsl(var(--accent));
+    --editor-font-family: inherit;
+    --editor-font-size: 1rem;
+    --editor-line-height: 1.8;
+    --editor-paragraph-spacing: 0;
+    --editor-padding: 1rem;
+    --editor-caret-color: currentColor;
+    --editor-selection-bg: rgba(124, 58, 237, 0.2);
+    --editor-selection-fg: inherit;
+  }
+  .dark {
+    /* 更冷、更深的暗黑主题 */
+    --background: 220 15% 8%; /* 几乎黑的冷灰蓝 */
+    --foreground: 0 0% 98%; /* 接近白色文字 */
+
+    --card: 220 15% 11%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 217 91% 60%; /* 高亮蓝色主色 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 220 10% 16%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 14% 20%;
+    --input: 220 14% 16%;
+    --ring: 217 91% 60%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
 }
